@@ -297,12 +297,23 @@ ensure_rc_line 'alias g="git"'
 # words. `g log` also lands here, since `g` expands back to `git`.
 ensure_rc_line 'git() { if [[ $1 == log ]]; then command git log --stat "${@:2}"; else command git "$@"; fi }'
 
+# `ga "message"`: stage everything and commit it. Replaces the `ga` (git add)
+# that the oh-my-zsh git plugin defines.
+ensure_rc_line "alias ga='git add . && git commit -m'"
+
 # --- lazygit ---
 ensure_rc_line 'alias lg="lazygit"'
+
+# --- branch ---
+ensure_rc_line 'alias b="branch"'
+
+# --- nvim ---
+ensure_rc_line 'alias n="nvim"'
 
 # --- pnpm ---
 ensure_rc_line 'alias p="pnpm"'
 ensure_rc_line 'alias dev="pnpm webpack-dev-server -e home -p prod"'
+ensure_rc_line 'alias d="dev"'
 
 # --- fzf ---
 # nf: fuzzy-find a file and open it in nvim. Same line for both shells; the
@@ -313,6 +324,7 @@ ensure_rc_line "nf() { local f; f=\$(fzf --preview 'bat --color=always --style=n
 # Default flags for three subcommands. A function for the same reason as git:
 # a zsh alias cannot span two words. Anything else passes straight through.
 ensure_rc_line 'taz() { case "$1" in ci) command taz ci --prefer-pr-comment "${@:2}" ;; check) command taz check --fix "${@:2}" ;; submit) command taz submit --publish "${@:2}" ;; *) command taz "$@" ;; esac }'
+ensure_rc_line 'alias t="taz"'
 
 # --- claude code ---
 # Force Fable 5 - Canva org policy otherwise resets the default to Sonnet 5.
