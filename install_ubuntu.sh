@@ -528,7 +528,7 @@ ensure_rc_line 'alias n="nvim"'
 
 # --- pnpm ---
 ensure_rc_line 'alias p="pnpm"'
-ensure_rc_line 'alias dev="pnpm webpack-dev-server -e home -p prod"'
+ensure_rc_line 'alias dev="pnpm rspack-dev-server home editor -p prod"'
 ensure_rc_line 'alias d="dev"'
 
 # --- fzf ---
@@ -550,7 +550,7 @@ ensure_rc_line 'alias claude="claude --model fable"'
 # --- devbox ---
 # Pick a coder workspace from `coder list` and ssh into it. Points at the repo
 # checkout rather than copying the script, so edits here take effect directly.
-ensure_rc_line 'alias devbox="$HOME/dotfiles/scripts/devbox.sh"'
+ensure_rc_line 'alias db="$HOME/dotfiles/scripts/devbox.sh"'
 
 # --- claude code -----------------------------------------------------------
 #
