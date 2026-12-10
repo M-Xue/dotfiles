@@ -44,3 +44,12 @@ vim.keymap.set("n", "<leader>ho", ":DiffviewFileHistory<cr>", { desc = "Git log"
 vim.keymap.set("n", "<leader>hO", function()
 	Snacks.picker.git_log()
 end, { desc = "Git log checkout" })
+
+-- Conflict
+vim.keymap.set("n", "<leader>hcl", ":GitConflictListQf", { desc = "Get all conflict to quickfix" })
+vim.keymap.set("n", "<leader>hco", ":GitConflictChooseOurs", { desc = "Select the current changes" })
+vim.keymap.set("n", "<leader>hct", ":GitConflictChooseTheirs", { desc = "Select the incoming changes" })
+vim.keymap.set("n", "<leader>hcb", ":GitConflictChooseBoth", { desc = "Select both changes" })
+vim.keymap.set("n", "<leader>hcn", ":GitConflictChooseNone", { desc = "Select none of the changes" })
+vim.keymap.set("n", "<leader>hcj", ":GitConflictNextConflict", { desc = "Move to the next conflict" })
+vim.keymap.set("n", "<leader>hck", ":GitConflictPrevConflict", { desc = "Move to the previous conflict" })
