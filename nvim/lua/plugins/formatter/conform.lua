@@ -41,6 +41,20 @@ end
 -- 	end,
 -- })
 
+local function canva_dprint_wrapper(bufnr)
+	local config = vim.fs.find("dprint.json", { upward = true, path = vim.api.nvim_buf_get_name(bufnr) })[1]
+	if config == nil then
+		return nil
+	end
+	local wrapper = vim.fs.dirname(config) .. "/tools/dprint/dprint"
+	return vim.fn.executable(wrapper) == 1 and wrapper or nil
+end
+
+-- Canva formats with a forked prettier that is only reachable through its dprint wrapper
+local function dprint_or_prettierd(bufnr)
+	return { canva_dprint_wrapper(bufnr) and "dprint" or "prettierd" }
+end
+
 return {
 	{
 		"stevearc/conform.nvim",
@@ -49,10 +63,10 @@ return {
 
 			conform.setup({
 				formatters_by_ft = {
-					javascript = { "prettierd" },
-					javascriptreact = { "prettierd" },
-					typescript = { "prettierd" },
-					typescriptreact = { "prettierd" },
+					javascript = dprint_or_prettierd,
+					javascriptreact = dprint_or_prettierd,
+					typescript = dprint_or_prettierd,
+					typescriptreact = dprint_or_prettierd,
 					html = { "prettierd" },
 					css = { "prettierd" },
 
@@ -65,14 +79,19 @@ return {
 				},
 				log_level = vim.log.levels.ERROR,
 				notify_on_error = true,
-				-- format_on_save = {
-				-- 	lsp_fallback = true,
-				-- 	async = false,
-				-- 	timeout_ms = 500,
-				-- },
-				--[[
-				--
-				--]]
+				format_on_save = {
+					-- lsp_fallback = true,
+					async = false,
+					-- A cold start of the dprint wrapper takes longer than 500ms
+					timeout_ms = 2000,
+				},
+				formatters = {
+					dprint = {
+						command = function(_, ctx)
+							return canva_dprint_wrapper(ctx.buf) or "dprint"
+						end,
+					},
+				},
 				-- formatters = {
 				-- 	prettierd = {
 				-- 		-- https://github.com/stevearc/conform.nvim/blob/0e61fc88f725b4411e63b43470a397c6102534c7/lua/conform/formatters/prettierd.lua
