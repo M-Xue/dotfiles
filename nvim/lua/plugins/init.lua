@@ -57,7 +57,7 @@ local plugins = {
 		event = "VeryLazy",
 	},
 	{
-		"Canva/dprint-vim-plugin", -- Unqiue character highlight
+		"Canva/dprint-vim-plugin", -- I got no clue what this does. 
 		event = "VeryLazy",
 	},
 }
