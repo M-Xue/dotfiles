@@ -301,6 +301,10 @@ ensure_rc_line 'git() { if [[ $1 == log ]]; then command git log --stat "${@:2}"
 # that the oh-my-zsh git plugin defines.
 ensure_rc_line "alias ga='git add . && git commit -m'"
 
+# Force-delete every local branch except master, main and those checked out in
+# another worktree (the `+` rows of `git branch`).
+ensure_rc_line "alias deleteallbranches='git branch | grep -v -E \"master|main|^\\+\" | sed \"s/^[* ]*//\" | xargs git branch -D'"
+
 # --- lazygit ---
 ensure_rc_line 'alias lg="lazygit"'
 
