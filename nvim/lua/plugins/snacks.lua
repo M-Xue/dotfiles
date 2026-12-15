@@ -108,6 +108,15 @@ return {
 						end,
 					},
 					grep = {},
+					git_status = {
+						win = {
+							input = {
+								keys = {
+									["<Tab>"] = { "list_down", mode = { "i", "n" } },
+								},
+							},
+						},
+					},
 
 					-- lsp_declarations = {},
 					lsp_definitions = {

@@ -25,7 +25,7 @@ end, { desc = "Grep" })
 
 vim.keymap.set("n", "<leader>fg", function()
 	Snacks.picker.git_status()
-end, { desc = "Grep" })
+end, { desc = "git status" })
 
 -- File tree
 vim.keymap.set("n", "<leader>yy", function()
